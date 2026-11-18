@@ -28,8 +28,8 @@ type spec struct {
 // Loggable is the most general (only Name+SetLog) so it is the catch-all last.
 var specs = []spec{
 	{KindDisplay, true, func(h any) bool { _, ok := h.(HandlerDisplay); return ok }},
-	{KindInteractive, true, func(h any) bool { _, ok := h.(HandlerInteractive); return ok }},
 	{KindSelection, true, func(h any) bool { _, ok := h.(HandlerSelection); return ok }},
+	{KindInteractive, true, func(h any) bool { _, ok := h.(HandlerInteractive); return ok }},
 	{KindExecution, true, func(h any) bool { _, ok := h.(HandlerExecution); return ok }},
 	{KindEdit, true, func(h any) bool { _, ok := h.(HandlerEdit); return ok }},
 	{KindLoggable, false, func(h any) bool { _, ok := h.(Loggable); return ok }},

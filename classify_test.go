@@ -122,13 +122,21 @@ func TestClassifyEachKind(t *testing.T) {
 	}
 }
 
+type interactiveSelectionSample struct{ selectionSample }
+
+func (interactiveSelectionSample) WaitingForUser() bool { return true }
+
 // TestDetectionPrecedence pins the load-bearing ordering: a handler that
-// satisfies BOTH Selection and Edit classifies as Selection, and one that
-// satisfies BOTH Interactive and Edit classifies as Interactive — never the
+// satisfies BOTH Selection and Edit classifies as Selection, one that
+// satisfies BOTH Selection and WaitingForUser classifies as Selection, and one
+// that satisfies BOTH Interactive and Edit classifies as Interactive — never the
 // more general Edit.
 func TestDetectionPrecedence(t *testing.T) {
 	if k, _ := Classify(selectionSample{}); k != KindSelection {
 		t.Errorf("Selection+Edit handler classified as %s, want Selection", k)
+	}
+	if k, _ := Classify(interactiveSelectionSample{}); k != KindSelection {
+		t.Errorf("Selection+WaitingForUser handler classified as %s, want Selection", k)
 	}
 	if k, _ := Classify(interactiveSample{}); k != KindInteractive {
 		t.Errorf("Interactive+Edit handler classified as %s, want Interactive", k)
