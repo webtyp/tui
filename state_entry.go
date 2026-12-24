@@ -17,6 +17,8 @@ type StateEntry struct {
 	Shortcut     string              `json:"shortcut"`  // primary key = handler Name()
 	Shortcuts    []map[string]string `json:"shortcuts"` // from a Shortcuts() provider
 	Options      []map[string]string `json:"options"`   // Selection buttons: ordered {value:label}
+	Waiting      bool                `json:"waiting"`   // the handler waits for the person's input (WaitingForUser): the client opens the field
+	Sensitive    bool                `json:"sensitive"` // the value being typed is a secret (Sensitive): the client masks it
 }
 
 // Meta is the data Extract pulls off a handler. Fields are populated only when
@@ -27,6 +29,8 @@ type Meta struct {
 	Value     string
 	Options   []map[string]string
 	Shortcuts []map[string]string
+	Waiting   bool
+	Sensitive bool
 }
 
 // ProjectKey names the project a devtui client shows, on every daemon call that

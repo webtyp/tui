@@ -69,5 +69,11 @@ func Extract(h any) Meta {
 	if v, ok := h.(ShortcutProvider); ok {
 		m.Shortcuts = v.Shortcuts()
 	}
+	if v, ok := h.(interface{ WaitingForUser() bool }); ok {
+		m.Waiting = v.WaitingForUser()
+	}
+	if v, ok := h.(Sensitive); ok {
+		m.Sensitive = v.Sensitive()
+	}
 	return m
 }
