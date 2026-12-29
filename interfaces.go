@@ -98,10 +98,12 @@ type TabAware interface {
 // when registered via AddHandler.
 //
 // The log function provided by the TUI:
-// - Is never nil (safe to call immediately)
-// - Automatically tracks messages by handler Name()
-// - Stores full history internally
-// - Displays only most recent log in terminal (clean view)
+//   - Is never nil (safe to call immediately)
+//   - Automatically tracks messages by handler Name()
+//   - Stores full history internally
+//   - Displays only most recent log in terminal (clean view)
+//   - Paints apart, without the marks, what a message writes between backquotes, as Markdown does: the exact text to
+//     copy. Example: log("go.sum is out of sync — run `go mod tidy`")
 //
 // Example implementation:
 //
