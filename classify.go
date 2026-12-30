@@ -48,6 +48,20 @@ func Classify(h any) (kind Kind, hasField bool) {
 	return KindLoggable, false
 }
 
+// CurrentKind is how h is shown now: its Kind, except that a HandlerInteractive
+// whose current step has nothing to type (ButtonStep) is a button.
+// Example: e.HandlerType = int(tui.CurrentKind(h))
+func CurrentKind(h any) Kind {
+	kind, _ := Classify(h)
+	if kind != KindInteractive {
+		return kind
+	}
+	if b, ok := h.(ButtonStep); ok && b.ShowAsButton() {
+		return KindExecution
+	}
+	return kind
+}
+
 // Extract reads the metadata a StateEntry needs off any handler. Each field is
 // filled only when the handler exposes the matching method. Options and
 // Shortcuts are read via the same named interfaces (HandlerSelection,

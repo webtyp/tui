@@ -160,6 +160,17 @@ type Sensitive interface {
 	Sensitive() bool
 }
 
+// ButtonStep is an optional capability of a HandlerInteractive: a guide with
+// several steps, where some take text and others only a press. While
+// ShowAsButton() is true there is nothing to type, so the field is a button with
+// Label() as its caption and a press calls Change(""). Return the CURRENT step's
+// state: the same field is an input in one step and a button in the next.
+//
+// Example: func (g *guide) ShowAsButton() bool { return !g.step.TakesText }
+type ButtonStep interface {
+	ShowAsButton() bool
+}
+
 // LogOpen and LogClose are special prefixes for progress indication.
 // Use LogOpen at the start of a long operation to show an animated spinner.
 // Use LogClose when the operation completes to stop the animation.
